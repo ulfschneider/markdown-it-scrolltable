@@ -12,6 +12,8 @@ Version 0.1.6, which only changed the documentation, is not listed.
 
 ## [Unreleased]
 
+## [1.0.0] - 2027-01-01
+
 ### Added
 
 - allow to scroll tables with the keyboard, by adding `tabindex="0"` to the `<div>` around a table. Switch it off with the option `tabindex: false`
@@ -100,7 +102,8 @@ This version can not be loaded, do not use it.
 
 - wrap Markdown tables and HTML tables into a `<div>` for horizontal scrolling
 
-[unreleased]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/f0092db...HEAD
+[unreleased]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/f0092db...v1.0.0
 [0.1.10]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/20109ab...f0092db
 [0.1.9]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/c8ce8b2...20109ab
 [0.1.8]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/7b4ff8f...c8ce8b2
