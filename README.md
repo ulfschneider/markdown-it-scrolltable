@@ -1,87 +1,136 @@
-A markdown-it plugin to wrap tables into a `<div>` for horizontal scrolling on narrow screens.  
+# markdown-it-scrolltable
 
-## Examples
+A [markdown-it](https://github.com/markdown-it/markdown-it) plugin to wrap tables into a `<div>` for horizontal scrolling on narrow screens.
 
-The following markdown table
+A wide table does not fit on the screen of a phone. Without the plugin, the whole page becomes too wide. With the plugin, only the table scrolls. It works for Markdown tables and for HTML tables in your Markdown, needs no JavaScript in the browser, and has no dependencies.
 
-``` md
+The following Markdown table
+
+```markdown
 Column | Column
 ------ | ------
-Cell   | Cell  
+Cell   | Cell
 ```
 
-will become 
+will become
 
-``` html
-<div class="scroll-table" style="overflow-x:auto">
-    <table>
-        <thead>
-            <tr>
-                <th>Column</th>
-                <th>Column</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Cell</td>
-                <td>Cell</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
-```
-
-Also, html in your markdown, like for example
-
-``` html
+```html
+<div class="scroll-table" style="overflow-x:auto;" tabindex="0">
 <table>
-    <thead>
-        <tr>
-            <th>Column</th>
-            <th>Column</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Cell</td>
-            <td>Cell</td>
-        </tr>
-    </tbody>
+<thead>
+<tr>
+<th>Column</th>
+<th>Column</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell</td>
+<td>Cell</td>
+</tr>
+</tbody>
 </table>
-```
-
-will be transformed into 
-
-``` html
-<div class="scroll-table" style="overflow-x:auto">
-    <table>
-        <thead>
-            <tr>
-                <th>Column</th>
-                <th>Column</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Cell</td>
-                <td>Cell</td>
-            </tr>
-        </tbody>
-    </table>
 </div>
 ```
 
-## Usage
+See the [changelog](https://github.com/ulfschneider/markdown-it-scrolltable/blob/main/CHANGELOG.md) for what is new in each version.
 
-``` js
-var markdownIt = require('markdown-it');
-var markdownItScrollTable = require('markdown-it-scrolltable');
+## Install
 
-markdownIt({
-        html: true,
-        linkify: true,
-        typographer: true,
-    })
-    .use(markdownItScrollTable);
+```sh
+npm install markdown-it-scrolltable
 ```
 
+The plugin requires Node.js 20 or later.
+
+## Use
+
+```js
+import markdownIt from 'markdown-it'
+import markdownItScrolltable from 'markdown-it-scrolltable'
+
+const md = markdownIt({ html: true })
+md.use(markdownItScrolltable)
+
+const html = md.render(markdown)
+```
+
+The setting `html: true` belongs to markdown-it, and allows HTML in your Markdown. You only need it for HTML tables.
+
+With CommonJS, write `const markdownItScrolltable = require('markdown-it-scrolltable')` instead of the `import`.
+
+For [11ty](https://www.11ty.dev), add the plugin in your `eleventy.config.js`:
+
+```js
+import markdownItScrolltable from 'markdown-it-scrolltable'
+
+export default function (eleventyConfig) {
+  eleventyConfig.amendLibrary('md', (md) => md.use(markdownItScrolltable))
+}
+```
+
+If other plugins create HTML tables, add this plugin after them.
+
+## Options
+
+The options are optional. These are the default values:
+
+```js
+md.use(markdownItScrolltable, {
+  tabindex: true
+})
+```
+
+- `tabindex`: A value of `true` will add `tabindex="0"` to the `<div>`, see [accessibility](#accessibility). Default is `true`.
+
+## Accessibility
+
+With `tabindex="0"`, visitors who use a keyboard instead of a mouse or a touchscreen can reach the table with the Tab key, and then scroll it with the arrow keys. Without it, some browsers give them no way to see the hidden columns.
+
+The downside is that the Tab key stops at every table, also when the table fits on the screen. If your tables are always narrow, you can switch it off:
+
+```js
+md.use(markdownItScrolltable, { tabindex: false })
+```
+
+Browsers show an outline around the table when it is reached with the keyboard. Don´t remove it with CSS, because it shows visitors where they are.
+
+## HTML tables
+
+HTML tables are wrapped like Markdown tables. Their HTML stays as it is:
+
+- Of nested tables, only the outer one is wrapped.
+- A table inside of an element with the class `scroll-table` is not wrapped again. Use this to write the wrapper yourself, for example to give it other attributes.
+- A table without an end tag is not wrapped.
+
+## Style the wrapper
+
+Use the class `scroll-table` in your CSS, for example to set the space around tables:
+
+```css
+.scroll-table {
+  margin-block: 2rem;
+}
+.scroll-table > table {
+  margin-block: 0;
+}
+```
+
+By default, browsers make the columns narrower before a table scrolls. To keep the text of the header cells in a single line, and scroll earlier, add:
+
+```css
+.scroll-table th {
+  white-space: nowrap;
+}
+```
+
+## Upgrade from version 0.1
+
+1. Install the new version:
+
+   ```sh
+   npm install markdown-it-scrolltable@latest
+   ```
+
+2. Decide whether you want to keep the [`tabindex`](#accessibility), which is new.
+3. If you have HTML tables without a `<tbody>`, check how they look. The plugin does not add it to the HTML any more. Browsers add it when they load a page, so this only matters if you process the HTML in another way.

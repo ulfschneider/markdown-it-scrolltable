@@ -4,11 +4,13 @@
   "description": "A markdown-it plugin for horizontal scrolling of responsive tables",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/plugin.test.mjs release/release.test.mjs",
+    "release": "node release/release.mjs",
+    "preview": "node test/preview.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "markdown-it-scrolltable"
+    "url": "git+https://github.com/ulfschneider/markdown-it-scrolltable.git"
   },
   "keywords": [
     "markdown",
@@ -16,11 +18,19 @@
     "plugin",
     "table",
     "scroll",
-    "responsive"
+    "responsive",
+    "accessibility"
   ],
   "author": "Ulf Schneider",
   "license": "MIT",
-  "dependencies": {
-    "cheerio": "^1.1.2"
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "index.js",
+    "CHANGELOG.md"
+  ],
+  "devDependencies": {
+    "markdown-it": "^15.3.0"
   }
 }
