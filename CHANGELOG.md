@@ -12,6 +12,8 @@ Version 0.1.6, which only changed the documentation, is not listed.
 
 ## [Unreleased]
 
+## [1.1.1] - 2027-01-02
+
 ### Changed
 
 - declare markdown-it 13 or later as a peer dependency, which npm then checks, and explain it in the README
@@ -113,7 +115,8 @@ This version can not be loaded, do not use it.
 
 - wrap Markdown tables and HTML tables into a `<div>` for horizontal scrolling
 
-[unreleased]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/v1.1.0...HEAD
+[unreleased]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/f0092db...v1.0.0
 [0.1.10]: https://github.com/ulfschneider/markdown-it-scrolltable/compare/20109ab...f0092db
