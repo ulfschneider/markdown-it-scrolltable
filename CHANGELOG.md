@@ -12,6 +12,10 @@ Version 0.1.6, which only changed the documentation, is not listed.
 
 ## [Unreleased]
 
+### Changed
+
+- declare markdown-it 13 or later as a peer dependency, which npm then checks, and explain it in the README
+
 ## [1.1.0] - 2027-01-02
 
 ### Added

@@ -43,6 +43,8 @@ npm install markdown-it-scrolltable
 
 The plugin requires Node.js 20 or later.
 
+markdown-it is a [peer dependency](https://docs.npmjs.com/cli/configuring-npm/package-json#peerdependencies), in version 13 or later. This means the plugin works with the markdown-it of your project, and does not bring its own. If your project has none, npm installs it.
+
 ## Use
 
 ```js

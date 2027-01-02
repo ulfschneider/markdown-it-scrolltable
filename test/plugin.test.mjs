@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import markdownIt from "markdown-it";
+import markdownIt13 from "markdown-it-13";
+import markdownIt14 from "markdown-it-14";
 import plugin from "../index.js";
 
 const OPEN = '<div class="scroll-table" style="overflow-x:auto;" tabindex="0">';
@@ -172,3 +174,16 @@ test("is fast with long and broken HTML", () => {
 test("can be loaded with require", () => {
   assert.equal(createRequire(import.meta.url)("../index.js"), plugin);
 });
+
+for (const [version, create] of Object.entries({
+  13: markdownIt13,
+  14: markdownIt14,
+  15: markdownIt,
+})) {
+  test(`works with markdown-it ${version}`, () => {
+    const html = create({ html: true })
+      .use(plugin)
+      .render("a | b\n--- | ---\n1 | 2");
+    assert.match(html, /^<div class="scroll-table"[^>]*>\n<table>/);
+  });
+}
