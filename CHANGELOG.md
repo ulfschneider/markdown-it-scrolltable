@@ -12,6 +12,11 @@ Version 0.1.6, which only changed the documentation, is not listed.
 
 ## [Unreleased]
 
+### Added
+
+- show a summary at the end of a build with Eleventy, when the option `eleventyConfig` is set
+- show details with the option `verbose`
+
 ## [1.0.0] - 2027-01-01
 
 ### Added

@@ -1,7 +1,10 @@
+const { createLog } = require("./log.js");
+
 const CLASS_NAME = "scroll-table";
 
 const DEFAULT_SETTINGS = {
   tabindex: true,
+  verbose: false,
 };
 
 // Finds the tags in HTML. Comments, and elements that contain only text,
@@ -102,14 +105,31 @@ function findTables(tags) {
  * @param {Object} options The settings of the plugin, optional
  * @param {Boolean} options.tabindex A value of true will add tabindex="0" to the div,
  *   to allow scrolling with the keyboard. Default is true.
+ * @param {Boolean} options.verbose When true, logging is detailed. Default is false.
+ * @param {Object} options.eleventyConfig The configuration of Eleventy, to show a summary
+ *   at the end of a build. Optional.
  */
 function scrollTablePlugin(md, options) {
-  const settings = { ...DEFAULT_SETTINGS, ...options };
+  const { eleventyConfig, ...settings } = { ...DEFAULT_SETTINGS, ...options };
+  const { verbose } = settings;
+  const log = createLog({
+    name: "markdown-it-scrolltable",
+    one: "table",
+    many: "tables",
+    verb: "wrapped",
+    verbose,
+    eleventyConfig,
+  });
+  if (verbose) {
+    log.detail(`Settings ${JSON.stringify(settings, null, "  ")}`);
+  }
   const startTag = `<div class="${CLASS_NAME}" style="overflow-x:auto;"${settings.tabindex ? ' tabindex="0"' : ""}>`;
   const endTag = "</div>";
 
   md.core.ruler.push("scroll_table", (state) => {
-    const { tokens } = state;
+    const { tokens, env } = state;
+    // Eleventy provides the file
+    const file = env?.page?.inputPath;
 
     const createToken = (content, level) => {
       const token = new state.Token("html_block", "", 0);
@@ -131,8 +151,22 @@ function scrollTablePlugin(md, options) {
       }
     };
 
+    const tables = findTables(findTags(tokens));
+    tables.forEach(({ start, end }, i) => {
+      const source = tokens
+        .slice(start.token, end.token + 1)
+        .map(({ content }) => content)
+        .join("\n");
+      // one token of HTML can have several tables
+      log.add({
+        file,
+        source: `${start.from} ${source}`,
+        label: `Table ${i + 1}`,
+      });
+    });
+
     // backwards, to keep the positions of what is not handled yet
-    for (const { start, end } of findTables(findTags(tokens)).reverse()) {
+    for (const { start, end } of tables.reverse()) {
       insert(end, endTag);
       insert(start, startTag);
     }

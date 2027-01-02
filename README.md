@@ -77,11 +77,28 @@ The options are optional. These are the default values:
 
 ```js
 md.use(markdownItScrolltable, {
-  tabindex: true
+  tabindex: true,
+  verbose: false
 })
 ```
 
 - `tabindex`: A value of `true` will add `tabindex="0"` to the `<div>`, see [accessibility](#accessibility). Default is `true`.
+- `verbose`: A value of `true` will activate detailed logging. Default is `false`.
+- `eleventyConfig`: The configuration of Eleventy, to [show a summary](#see-what-happened-in-a-build) at the end of a build. Not set by default.
+
+### See what happened in a build
+
+With [Eleventy](https://www.11ty.dev), the plugin can show a summary at the end of every build. Hand over the configuration of Eleventy:
+
+```js
+eleventyConfig.amendLibrary('md', (md) => md.use(markdownItScrolltable, { eleventyConfig }))
+```
+
+```text
+[markdown-it-scrolltable] 42 tables wrapped
+```
+
+The same table counts once per file. With the option `--quiet` of Eleventy, nothing is shown.
 
 ## Accessibility
 

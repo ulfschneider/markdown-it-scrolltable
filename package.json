@@ -4,7 +4,7 @@
   "description": "A markdown-it plugin for horizontal scrolling of responsive tables",
   "main": "index.js",
   "scripts": {
-    "test": "node --test test/plugin.test.mjs release/release.test.mjs",
+    "test": "node --test test/plugin.test.mjs test/log.test.mjs release/release.test.mjs",
     "release": "node release/release.mjs",
     "preview": "node test/preview.mjs"
   },
@@ -28,6 +28,7 @@
   },
   "files": [
     "index.js",
+    "log.js",
     "CHANGELOG.md"
   ],
   "devDependencies": {
